@@ -1,5 +1,6 @@
 #include <string>
 #include <map>
+#include "OrderBookEntry.h"
 
 class Wallet
 {
@@ -12,6 +13,9 @@ class Wallet
 
         // check is the wallet contains this much currency or more
         bool containsCurrency(std::string type, double amount);
+        // check if the wallet can cope with htis as or bid
+        bool canFulfillOrder(OrderBookEntry order);
+
         // generate a string representation of the walllet
         std::string toString();
 
