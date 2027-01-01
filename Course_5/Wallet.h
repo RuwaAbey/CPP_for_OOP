@@ -15,6 +15,10 @@ class Wallet
         bool containsCurrency(std::string type, double amount);
         // check if the wallet can cope with htis as or bid
         bool canFulfillOrder(OrderBookEntry order);
+        /**update the contents of the wallet
+         * assumes the order was made by the owner of the wallet
+*/
+        void processSale(OrderBookEntry& sale);
 
         // generate a string representation of the walllet
         std::string toString();
