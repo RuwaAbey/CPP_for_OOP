@@ -120,6 +120,7 @@ void MerkelMain::enterAsk()
                 tokens[0],
                 OrderBookType::ask
             );
+            obe.username = "simuser";
             if (wallet.canFulfillOrder(obe))
             {
                 std::cout << "Wallet looks good. " << std::endl;
@@ -134,8 +135,6 @@ void MerkelMain::enterAsk()
         }
     }
 
-
-    std::cout << "You typed: " << input << std::endl;
 }
 
 void MerkelMain::enterBid()
@@ -149,7 +148,7 @@ void MerkelMain::enterBid()
 
     if(tokens.size() != 3)
     {
-        std::cout << "Bad input! " << input << std::endl;
+        std::cout << "MerkelMain::enterBid Bad input! " << input << std::endl;
     }
     else
     {
@@ -161,6 +160,14 @@ void MerkelMain::enterBid()
                 tokens[0],
                 OrderBookType::bid
             );
+            obe.username = "simuser";
+            if (wallet.canFulfillOrder(obe))
+            {
+                std::cout << "Wallet looks good. " << std::endl;
+            }
+            else {
+                std::cout << "Wallet has insufficient funds. " << std::endl;
+            }
             orderBook.insertOrder(obe);
         } catch (const std::exception& e)
         {
@@ -168,13 +175,10 @@ void MerkelMain::enterBid()
         }
     }
 
-
-    std::cout << "You typed: " << input << std::endl;
 }
 
 void MerkelMain::printWallet()
 {
-    std::cout << "Your wallet is empty" << std::endl;
     std::cout << wallet.toString() << std::endl;
 }
 

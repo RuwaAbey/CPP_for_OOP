@@ -125,7 +125,19 @@ std::vector<OrderBookEntry> OrderBook::matchAsksToBids(std::string product, std:
             {
                 //sale = new order()
                 //sale.price = ask.price
-                OrderBookEntry sale{ask.price, 0, timestamp, product, OrderBookType::sale};
+                OrderBookEntry sale{ask.price, 0, timestamp, product, OrderBookType::asksale};
+
+                if (bid.username == "simuser")
+                {
+                    sale.username = "simuser";
+                    sale.orderType = OrderBookType::bidsale;
+                }
+                if (ask.username == "simuser")
+                {
+                    sale.username = "simuser";
+                    sale.orderType = OrderBookType::asksale;
+                }
+
                 // now work out how much was sold and
                 // create new bids and asks covering
                 // anything that was not sold
