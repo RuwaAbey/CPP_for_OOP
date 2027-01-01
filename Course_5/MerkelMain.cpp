@@ -120,6 +120,13 @@ void MerkelMain::enterAsk()
                 tokens[0],
                 OrderBookType::ask
             );
+            if (wallet.canFulfillOrder(obe))
+            {
+                std::cout << "Wallet looks good. " << std::endl;
+            }
+            else {
+                std::cout << "Wallet has insufficient funds. " << std::endl;
+            }
             orderBook.insertOrder(obe);
         } catch (const std::exception& e)
         {
